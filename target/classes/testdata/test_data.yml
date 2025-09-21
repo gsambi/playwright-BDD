@@ -1,0 +1,254 @@
+# Test Data Configuration File
+# Contains test data for various scenarios and features
+# Supports environment-specific data and data templates
+
+# User Test Data
+users:
+  valid_user:
+    username: "testuser@example.com"
+    password: "Test@123"
+    first_name: "Test"
+    last_name: "User"
+    email: "testuser@example.com"
+    phone: "+1234567890"
+    
+  admin_user:
+    username: "admin@example.com"
+    password: "Admin@123"
+    first_name: "Admin"
+    last_name: "User"
+    email: "admin@example.com"
+    phone: "+1234567891"
+    role: "administrator"
+    
+  invalid_user:
+    username: "invalid@example.com"
+    password: "invalid123"
+    
+  guest_user:
+    username: "guest@example.com"
+    password: "Guest@123"
+    first_name: "Guest"
+    last_name: "User"
+    email: "guest@example.com"
+
+# Product Test Data
+products:
+  product_1:
+    name: "Test Product 1"
+    description: "This is a test product for automation"
+    price: 99.99
+    category: "Electronics"
+    sku: "TEST001"
+    stock: 100
+    
+  product_2:
+    name: "Test Product 2"
+    description: "Another test product"
+    price: 149.99
+    category: "Clothing"
+    sku: "TEST002"
+    stock: 50
+    
+  out_of_stock_product:
+    name: "Out of Stock Product"
+    description: "Product with zero stock"
+    price: 29.99
+    category: "Books"
+    sku: "TEST003"
+    stock: 0
+
+# Order Test Data
+orders:
+  valid_order:
+    customer_email: "testuser@example.com"
+    products:
+      - sku: "TEST001"
+        quantity: 2
+      - sku: "TEST002"
+        quantity: 1
+    shipping_address:
+      street: "123 Test Street"
+      city: "Test City"
+      state: "Test State"
+      zip: "12345"
+      country: "Test Country"
+    payment_method: "credit_card"
+    
+  bulk_order:
+    customer_email: "admin@example.com"
+    products:
+      - sku: "TEST001"
+        quantity: 10
+      - sku: "TEST002"
+        quantity: 5
+    shipping_address:
+      street: "456 Admin Avenue"
+      city: "Admin City"
+      state: "Admin State"
+      zip: "54321"
+      country: "Admin Country"
+    payment_method: "paypal"
+
+# Form Test Data
+forms:
+  contact_form:
+    name: "John Doe"
+    email: "john.doe@example.com"
+    phone: "+1234567890"
+    subject: "Test Inquiry"
+    message: "This is a test message for automation testing purposes."
+    
+  feedback_form:
+    rating: 5
+    title: "Great Service"
+    comment: "The service was excellent and exceeded my expectations."
+    recommend: true
+    
+  registration_form:
+    username: "newuser123"
+    email: "newuser@example.com"
+    password: "NewUser@123"
+    confirm_password: "NewUser@123"
+    first_name: "New"
+    last_name: "User"
+    date_of_birth: "1990-01-01"
+    gender: "male"
+    terms_accepted: true
+
+# Search Test Data
+search:
+  valid_searches:
+    - "laptop"
+    - "smartphone"
+    - "headphones"
+    - "camera"
+    - "tablet"
+    
+  invalid_searches:
+    - "xyzabcdef"
+    - "12345!@#$%"
+    - ""
+    - "   "
+    
+  special_characters:
+    - "laptop & accessories"
+    - "phone's case"
+    - "tablet (10 inch)"
+    - "camera - professional"
+
+# Database Test Data
+database:
+  test_records:
+    - id: 1
+      name: "Test Record 1"
+      status: "active"
+      created_date: "2024-01-01"
+    - id: 2
+      name: "Test Record 2"
+      status: "inactive"
+      created_date: "2024-01-02"
+    - id: 3
+      name: "Test Record 3"
+      status: "pending"
+      created_date: "2024-01-03"
+
+# API Test Data
+api:
+  endpoints:
+    users: "/api/v1/users"
+    products: "/api/v1/products"
+    orders: "/api/v1/orders"
+    
+  headers:
+    content_type: "application/json"
+    accept: "application/json"
+    user_agent: "Automation-Test-Client/1.0"
+    
+  auth:
+    bearer_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    api_key: "test-api-key-12345"
+
+# Environment-specific Data
+environments:
+  development:
+    base_url: "https://dev.example.com"
+    api_url: "https://api-dev.example.com"
+    database_url: "dev-db.example.com"
+    
+  staging:
+    base_url: "https://staging.example.com"
+    api_url: "https://api-staging.example.com"
+    database_url: "staging-db.example.com"
+    
+  production:
+    base_url: "https://example.com"
+    api_url: "https://api.example.com"
+    database_url: "prod-db.example.com"
+
+# Mobile Test Data
+mobile:
+  devices:
+    android_phone:
+      platform: "Android"
+      device_name: "Android Emulator"
+      platform_version: "13"
+      app_package: "com.example.app"
+      app_activity: ".MainActivity"
+      
+    iphone:
+      platform: "iOS"
+      device_name: "iPhone 14"
+      platform_version: "16.0"
+      bundle_id: "com.example.app"
+
+# Performance Test Data
+performance:
+  load_test:
+    concurrent_users: 100
+    ramp_up_time: 300
+    test_duration: 1800
+    
+  stress_test:
+    concurrent_users: 500
+    ramp_up_time: 600
+    test_duration: 3600
+
+# Localization Test Data
+localization:
+  languages:
+    - code: "en"
+      name: "English"
+      locale: "en_US"
+    - code: "es"
+      name: "Spanish"
+      locale: "es_ES"
+    - code: "fr"
+      name: "French"
+      locale: "fr_FR"
+    - code: "de"
+      name: "German"
+      locale: "de_DE"
+
+# Test Execution Data
+execution:
+  retry_attempts: 3
+  timeout_seconds: 30
+  screenshot_on_failure: true
+  video_recording: false
+  
+# Data Generation Templates
+data_templates:
+  random_user:
+    username_pattern: "user{random_number}@example.com"
+    password_pattern: "Pass{random_string}@123"
+    name_pattern: "TestUser{random_number}"
+    
+  random_product:
+    name_pattern: "Product {random_string}"
+    sku_pattern: "SKU{random_alphanumeric}"
+    price_range: [10.00, 999.99]
+    
+  random_order:
+    order_id_pattern: "ORD{timestamp}{random_number}"
+    quantity_range: [1, 10]

@@ -1,0 +1,140 @@
+# Main Configuration File for Selenium TestNG BDD Framework
+application:
+  name: "Selenium TestNG BDD Framework"
+  version: "1.0.0"
+  environment: "test"
+
+# Execution Configuration
+execution:
+  mode: "scenario" # Options: scenario, feature
+  parallel:
+    enabled: true
+    thread_count: 20
+    max_threads: 50
+  timeout:
+    implicit_wait: 10
+    explicit_wait: 30
+    page_load: 60
+    script_timeout: 30
+
+# Browser Configuration
+browser:
+  default: "chrome"
+  headless: false
+  maximize: true
+  incognito: false
+  browsers:
+    chrome:
+      driver_path: ""
+      options:
+        - "--disable-notifications"
+        - "--disable-popup-blocking"
+        - "--disable-dev-shm-usage"
+        - "--no-sandbox"
+    firefox:
+      driver_path: ""
+      options:
+        - "--disable-notifications"
+        - "--width=1920"
+        - "--height=1080"
+    edge:
+      driver_path: ""
+      options:
+        - "--disable-notifications"
+        - "--disable-popup-blocking"
+    safari:
+      driver_path: ""
+      options: []
+
+# Mobile Configuration
+mobile:
+  platform: "Android" # Options: Android, iOS
+  device_name: "emulator-5554"
+  app_package: ""
+  app_activity: ""
+  appium_server: "http://localhost:4723"
+  auto_grant_permissions: true
+  no_reset: false
+  full_reset: false
+  capabilities:
+    android:
+      platform_name: "Android"
+      platform_version: "13"
+      device_name: "Android Emulator"
+      automation_name: "UiAutomator2"
+      chromedriver_executable: ""
+    ios:
+      platform_name: "iOS"
+      platform_version: "16.0"
+      device_name: "iPhone 14"
+      automation_name: "XCUITest"
+      browser_name: "Safari"
+
+# Grid Configuration for Remote Execution
+grid:
+  enabled: false
+  hub_url: "http://localhost:4444/wd/hub"
+  timeout: 300
+
+# Application Under Test
+aut:
+  base_url: "https://example.com"
+  api_base_url: "https://api.example.com"
+  staging_url: "https://staging.example.com"
+  production_url: "https://prod.example.com"
+
+# Database Configuration (if needed)
+database:
+  enabled: false
+  url: "jdbc:mysql://localhost:3306/testdb"
+  username: "testuser"
+  password: "testpass"
+  driver: "com.mysql.cj.jdbc.Driver"
+
+# Reporting Configuration
+reporting:
+  extent_reports:
+    enabled: true
+    output_path: "target/extent-reports"
+    report_name: "Automation Test Report"
+    document_title: "Test Execution Report"
+  allure:
+    enabled: false
+    output_path: "target/allure-results"
+  screenshots:
+    enabled: true
+    on_failure: true
+    on_pass: false
+    path: "target/screenshots"
+
+# Logging Configuration
+logging:
+  level: "INFO" # Options: TRACE, DEBUG, INFO, WARN, ERROR
+  file_output: true
+  console_output: true
+  log_file_path: "target/logs/automation.log"
+
+# Email Configuration (for test reports)
+email:
+  enabled: false
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  username: "your-email@gmail.com"
+  password: "your-app-password"
+  recipients:
+    - "recipient1@example.com"
+    - "recipient2@example.com"
+
+# Retry Configuration
+retry:
+  enabled: true
+  max_attempts: 2
+  delay_between_attempts: 1000 # milliseconds
+
+# Performance Configuration
+performance:
+  page_load_strategy: "normal" # Options: normal, eager, none
+  timeouts:
+    implicit: 10
+    explicit: 30
+    page_load: 60

@@ -1,0 +1,214 @@
+# Playwright Cucumber Framework Configuration
+application:
+  name: "Playwright Cucumber Framework"
+  version: "1.0.0"
+  environment: "test"
+
+# Execution Configuration
+execution:
+  mode: "scenario" # Options: scenario, feature
+  parallel:
+    enabled: true
+    worker_count: 10
+    max_workers: 50
+  timeout:
+    test_timeout: 60000
+    expect_timeout: 30000
+    action_timeout: 30000
+    navigation_timeout: 60000
+  retry:
+    enabled: true
+    max_attempts: 2
+    delay_between_attempts: 1000
+
+# Browser Configuration
+browser:
+  default: "chromium"
+  headless: true
+  maximize: true
+  browsers:
+    chromium:
+      channel: "chrome"
+      args:
+        - "--disable-web-security"
+        - "--disable-features=VizDisplayCompositor"
+        - "--disable-background-timer-throttling"
+        - "--disable-backgrounding-occluded-windows"
+        - "--disable-renderer-backgrounding"
+    chrome:
+      channel: "chrome"
+      args:
+        - "--disable-web-security"
+        - "--disable-features=VizDisplayCompositor"
+    firefox:
+      args:
+        - "--disable-web-security"
+    webkit:
+      args: []
+    msedge:
+      channel: "msedge"
+      args:
+        - "--disable-web-security"
+
+# Viewport Configuration
+viewport:
+  width: 1280
+  height: 720
+  mobile:
+    width: 375
+    height: 667
+  tablet:
+    width: 768
+    height: 1024
+
+# Mobile Device Configuration
+mobile:
+  devices:
+    android:
+      name: "Pixel 5"
+      userAgent: "Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36"
+      viewport:
+        width: 393
+        height: 851
+      deviceScaleFactor: 3
+      isMobile: true
+      hasTouch: true
+    ios:
+      name: "iPhone 12"
+      userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 14_7_1 like Mac OS X) AppleWebKit/605.1.15"
+      viewport:
+        width: 390
+        height: 844
+      deviceScaleFactor: 3
+      isMobile: true
+      hasTouch: true
+    tablet_android:
+      name: "Galaxy Tab S4"
+      userAgent: "Mozilla/5.0 (Linux; Android 8.1.0; SM-T837A) AppleWebKit/537.36"
+      viewport:
+        width: 712
+        height: 1138
+      deviceScaleFactor: 2.25
+      isMobile: true
+      hasTouch: true
+    tablet_ios:
+      name: "iPad Pro"
+      userAgent: "Mozilla/5.0 (iPad; CPU OS 14_7_1 like Mac OS X) AppleWebKit/605.1.15"
+      viewport:
+        width: 1024
+        height: 1366
+      deviceScaleFactor: 2
+      isMobile: true
+      hasTouch: true
+
+# Application Under Test
+aut:
+  base_url: "https://example.com"
+  api_base_url: "https://api.example.com"
+  staging_url: "https://staging.example.com"
+  production_url: "https://prod.example.com"
+  development_url: "http://localhost:3000"
+
+# API Configuration
+api:
+  timeout: 30000
+  retries: 3
+  headers:
+    "Content-Type": "application/json"
+    "Accept": "application/json"
+    "User-Agent": "Playwright-Test-Framework/1.0"
+
+# Reporting Configuration
+reporting:
+  playwright_reports:
+    enabled: true
+    output_path: "test-results/playwright-report"
+  cucumber_reports:
+    enabled: true
+    output_path: "test-results"
+    html_report: true
+    json_report: true
+  allure:
+    enabled: false
+    output_path: "test-results/allure-results"
+  screenshots:
+    enabled: true
+    mode: "only-on-failure" # Options: off, on, only-on-failure, retain-on-failure
+    path: "test-results/screenshots"
+    full_page: true
+  videos:
+    enabled: true
+    mode: "retain-on-failure" # Options: off, on, retain-on-failure, on-first-retry
+    path: "test-results/videos"
+  traces:
+    enabled: true
+    mode: "on-first-retry" # Options: off, on, retain-on-failure, on-first-retry
+    path: "test-results/traces"
+
+# Logging Configuration
+logging:
+  level: "info" # Options: error, warn, info, debug, trace
+  file_output: true
+  console_output: true
+  log_file_path: "logs/automation.log"
+  playwright_logs: true
+
+# Performance Configuration
+performance:
+  slow_mo: 0
+  page_load_strategy: "domcontentloaded" # Options: domcontentloaded, load, networkidle
+  network_conditions:
+    offline: false
+    download_throughput: 0
+    upload_throughput: 0
+    latency: 0
+
+# Security Configuration
+security:
+  ignore_https_errors: true
+  bypass_csp: false
+  extra_http_headers: {}
+
+# Geolocation Configuration
+geolocation:
+  enabled: false
+  latitude: 37.7749
+  longitude: -122.4194
+  accuracy: 100
+
+# Permissions Configuration
+permissions:
+  granted: []
+  # Example: ["geolocation", "notifications", "camera", "microphone"]
+
+# Data Configuration
+data:
+  test_data_path: "src/data/testdata.yml"
+  excel_data_path: "src/data/"
+  environment_data_path: "src/data/environments.yml"
+  dynamic_data_generation: true
+
+# Environment-specific URLs
+environments:
+  development:
+    base_url: "http://localhost:3000"
+    api_url: "http://localhost:3001/api"
+  staging:
+    base_url: "https://staging.example.com"
+    api_url: "https://api-staging.example.com"
+  production:
+    base_url: "https://example.com"
+    api_url: "https://api.example.com"
+
+# Docker Configuration
+docker:
+  enabled: false
+  image: "mcr.microsoft.com/playwright:v1.40.0-focal"
+  network: "bridge"
+
+# CI/CD Configuration
+ci:
+  enabled: false
+  workers: 2
+  retries: 2
+  timeout_multiplier: 2

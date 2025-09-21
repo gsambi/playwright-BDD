@@ -1,0 +1,139 @@
+{
+  "name": "selenium-cucumber-js-framework",
+  "version": "1.0.0",
+  "description": "Comprehensive Selenium Cucumber JavaScript Framework with parallel testing capabilities",
+  "main": "index.js",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:parallel": "cucumber-js --parallel 10",
+    "test:smoke": "cucumber-js --tags @smoke",
+    "test:regression": "cucumber-js --tags @regression",
+    "test:mobile": "cucumber-js --tags @mobile",
+    "test:cross-browser": "npm run test:chrome && npm run test:firefox && npm run test:edge",
+    "test:chrome": "BROWSER=chrome cucumber-js",
+    "test:firefox": "BROWSER=firefox cucumber-js",
+    "test:edge": "BROWSER=edge cucumber-js",
+    "test:headless": "HEADLESS=true cucumber-js",
+    "test:feature-parallel": "EXECUTION_MODE=feature cucumber-js --parallel 5",
+    "test:scenario-parallel": "EXECUTION_MODE=scenario cucumber-js --parallel 20",
+    "clean": "rimraf reports screenshots logs",
+    "report": "node src/utils/reportGenerator.js",
+    "lint": "eslint src/ features/ --ext .js",
+    "lint:fix": "eslint src/ features/ --ext .js --fix",
+    "format": "prettier --write src/**/*.js features/**/*.js",
+    "install:drivers": "node src/utils/driverInstaller.js"
+  },
+  "keywords": [
+    "selenium",
+    "cucumber",
+    "javascript",
+    "automation",
+    "testing",
+    "parallel",
+    "framework",
+    "bdd"
+  ],
+  "author": "Automation Team",
+  "license": "MIT",
+  "dependencies": {
+    "selenium-webdriver": "^4.15.0",
+    "appium": "^2.2.1",
+    "@cucumber/cucumber": "^10.0.1",
+    "chai": "^4.3.10",
+    "winston": "^3.11.0",
+    "yaml": "^2.3.4",
+    "lodash": "^4.17.21",
+    "moment": "^2.29.4",
+    "xlsx": "^0.18.5",
+    "fs-extra": "^11.1.1",
+    "path": "^0.12.7",
+    "dotenv": "^16.3.1",
+    "allure-cucumberjs": "^2.6.0",
+    "cucumber-html-reporter": "^7.1.1",
+    "multiple-cucumber-html-reporter": "^3.5.0",
+    "cross-env": "^7.0.3"
+  },
+  "devDependencies": {
+    "eslint": "^8.54.0",
+    "prettier": "^3.1.0",
+    "rimraf": "^5.0.5",
+    "nodemon": "^3.0.1",
+    "nyc": "^15.1.0",
+    "@types/node": "^20.9.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "cucumber": {
+    "default": {
+      "require": [
+        "src/hooks/**/*.js",
+        "src/steps/**/*.js"
+      ],
+      "format": [
+        "pretty",
+        "json:reports/cucumber-report.json",
+        "html:reports/cucumber-report.html"
+      ],
+      "publishQuiet": true,
+      "parallel": 1,
+      "retry": 1,
+      "retryTagFilter": "@flaky"
+    }
+  },
+  "nyc": {
+    "extension": [
+      ".js"
+    ],
+    "exclude": [
+      "**/*.spec.js",
+      "reports/**",
+      "node_modules/**"
+    ],
+    "reporter": [
+      "html",
+      "text",
+      "lcov"
+    ],
+    "all": true
+  },
+  "eslintConfig": {
+    "env": {
+      "node": true,
+      "es2021": true
+    },
+    "extends": [
+      "eslint:recommended"
+    ],
+    "parserOptions": {
+      "ecmaVersion": 12,
+      "sourceType": "module"
+    },
+    "rules": {
+      "indent": [
+        "error",
+        2
+      ],
+      "linebreak-style": [
+        "error",
+        "unix"
+      ],
+      "quotes": [
+        "error",
+        "single"
+      ],
+      "semi": [
+        "error",
+        "always"
+      ]
+    }
+  },
+  "prettier": {
+    "semi": true,
+    "trailingComma": "es5",
+    "singleQuote": true,
+    "printWidth": 100,
+    "tabWidth": 2
+  }
+}

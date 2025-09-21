@@ -1,0 +1,125 @@
+# JavaScript Framework Configuration File
+application:
+  name: "Selenium Cucumber JS Framework"
+  version: "1.0.0"
+  environment: "test"
+
+# Execution Configuration
+execution:
+  mode: "scenario" # Options: scenario, feature
+  parallel:
+    enabled: true
+    worker_count: 10
+    max_workers: 50
+  timeout:
+    implicit_wait: 10000
+    explicit_wait: 30000
+    page_load: 60000
+    script_timeout: 30000
+  retry:
+    enabled: true
+    max_attempts: 2
+    delay_between_attempts: 1000
+
+# Browser Configuration
+browser:
+  default: "chrome"
+  headless: false
+  maximize: true
+  incognito: false
+  browsers:
+    chrome:
+      driver_path: ""
+      options:
+        - "--disable-notifications"
+        - "--disable-popup-blocking"
+        - "--disable-dev-shm-usage"
+        - "--no-sandbox"
+        - "--disable-web-security"
+        - "--allow-running-insecure-content"
+    firefox:
+      driver_path: ""
+      options:
+        - "--disable-notifications"
+        - "--width=1920"
+        - "--height=1080"
+    edge:
+      driver_path: ""
+      options:
+        - "--disable-notifications"
+        - "--disable-popup-blocking"
+
+# Mobile Configuration (Appium)
+mobile:
+  platform: "Android"
+  device_name: "emulator-5554"
+  app_package: ""
+  app_activity: ""
+  appium_server: "http://localhost:4723"
+  capabilities:
+    android:
+      platformName: "Android"
+      platformVersion: "13"
+      deviceName: "Android Emulator"
+      automationName: "UiAutomator2"
+      browserName: "Chrome"
+    ios:
+      platformName: "iOS"
+      platformVersion: "16.0"
+      deviceName: "iPhone 14"
+      automationName: "XCUITest"
+      browserName: "Safari"
+
+# Grid Configuration
+grid:
+  enabled: false
+  hub_url: "http://localhost:4444/wd/hub"
+  timeout: 300
+
+# Application Under Test
+aut:
+  base_url: "https://example.com"
+  api_base_url: "https://api.example.com"
+  staging_url: "https://staging.example.com"
+  production_url: "https://prod.example.com"
+
+# Reporting Configuration
+reporting:
+  cucumber_reports:
+    enabled: true
+    output_path: "reports"
+    html_report: true
+    json_report: true
+  allure:
+    enabled: false
+    output_path: "reports/allure-results"
+  screenshots:
+    enabled: true
+    on_failure: true
+    on_pass: false
+    path: "screenshots"
+  video_recording:
+    enabled: false
+    path: "videos"
+
+# Logging Configuration
+logging:
+  level: "info"
+  file_output: true
+  console_output: true
+  log_file_path: "logs/automation.log"
+
+# Data Configuration
+data:
+  test_data_path: "src/data/testdata.yml"
+  excel_data_path: "src/data/"
+  environment_data_path: "src/data/environments.yml"
+
+# Performance Configuration
+performance:
+  page_load_strategy: "normal"
+  network_conditions:
+    offline: false
+    latency: 0
+    download_throughput: 0
+    upload_throughput: 0

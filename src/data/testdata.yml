@@ -1,0 +1,410 @@
+# Test Data Configuration File for Playwright Framework
+# Contains test data for various scenarios and features
+# Supports environment-specific data and data templates
+
+# User Test Data
+users:
+  valid_user:
+    username: "testuser@example.com"
+    password: "Test@123"
+    first_name: "Test"
+    last_name: "User"
+    email: "testuser@example.com"
+    phone: "+1234567890"
+    role: "user"
+    
+  admin_user:
+    username: "admin@example.com"
+    password: "Admin@123"
+    first_name: "Admin"
+    last_name: "User"
+    email: "admin@example.com"
+    phone: "+1234567891"
+    role: "administrator"
+    permissions: ["read", "write", "delete", "admin"]
+    
+  invalid_user:
+    username: "invalid@example.com"
+    password: "invalid123"
+    
+  guest_user:
+    username: "guest@example.com"
+    password: "Guest@123"
+    first_name: "Guest"
+    last_name: "User"
+    email: "guest@example.com"
+    role: "guest"
+    permissions: ["read"]
+
+  locked_user:
+    username: "locked@example.com"
+    password: "Locked@123"
+    status: "locked"
+    
+  expired_user:
+    username: "expired@example.com"
+    password: "Expired@123"
+    status: "expired"
+
+# Product Test Data
+products:
+  product_1:
+    name: "Playwright Test Product 1"
+    description: "This is a test product for Playwright automation"
+    price: 99.99
+    category: "Electronics"
+    sku: "PLW001"
+    stock: 100
+    image_url: "https://example.com/images/product1.jpg"
+    
+  product_2:
+    name: "Playwright Test Product 2"
+    description: "Another test product for automation"
+    price: 149.99
+    category: "Clothing"
+    sku: "PLW002"
+    stock: 50
+    image_url: "https://example.com/images/product2.jpg"
+    
+  out_of_stock_product:
+    name: "Out of Stock Product"
+    description: "Product with zero stock for testing"
+    price: 29.99
+    category: "Books"
+    sku: "PLW003"
+    stock: 0
+    status: "out_of_stock"
+
+  digital_product:
+    name: "Digital Product"
+    description: "Digital download product"
+    price: 19.99
+    category: "Digital"
+    sku: "PLW004"
+    type: "digital"
+    download_url: "https://example.com/downloads/product4.zip"
+
+# Order Test Data
+orders:
+  valid_order:
+    customer_email: "testuser@example.com"
+    products:
+      - sku: "PLW001"
+        quantity: 2
+        price: 99.99
+      - sku: "PLW002"
+        quantity: 1
+        price: 149.99
+    shipping_address:
+      street: "123 Test Street"
+      city: "Test City"
+      state: "Test State"
+      zip: "12345"
+      country: "Test Country"
+    billing_address:
+      street: "123 Test Street"
+      city: "Test City"
+      state: "Test State"
+      zip: "12345"
+      country: "Test Country"
+    payment_method: "credit_card"
+    total: 349.97
+    
+  bulk_order:
+    customer_email: "admin@example.com"
+    products:
+      - sku: "PLW001"
+        quantity: 10
+        price: 99.99
+      - sku: "PLW002"
+        quantity: 5
+        price: 149.99
+    shipping_address:
+      street: "456 Admin Avenue"
+      city: "Admin City"
+      state: "Admin State"
+      zip: "54321"
+      country: "Admin Country"
+    payment_method: "paypal"
+    total: 1749.85
+
+# Form Test Data
+forms:
+  contact_form:
+    name: "John Doe"
+    email: "john.doe@example.com"
+    phone: "+1234567890"
+    subject: "Test Inquiry from Playwright"
+    message: "This is a test message for Playwright automation testing purposes."
+    preferred_contact: "email"
+    
+  feedback_form:
+    rating: 5
+    title: "Great Service"
+    comment: "The service was excellent and exceeded my expectations. Playwright testing works great!"
+    recommend: true
+    category: "general"
+    
+  registration_form:
+    username: "newuser123"
+    email: "newuser@example.com"
+    password: "NewUser@123"
+    confirm_password: "NewUser@123"
+    first_name: "New"
+    last_name: "User"
+    date_of_birth: "1990-01-01"
+    gender: "male"
+    terms_accepted: true
+    newsletter_signup: false
+
+  support_ticket:
+    title: "Support Request"
+    description: "Need help with Playwright automation"
+    priority: "medium"
+    category: "technical"
+    attachment: false
+
+# Search Test Data
+search:
+  valid_searches:
+    - "playwright"
+    - "automation"
+    - "testing"
+    - "javascript"
+    - "framework"
+    
+  invalid_searches:
+    - "xyzabcdef123"
+    - "12345!@#$%"
+    - ""
+    - "   "
+    
+  special_characters:
+    - "playwright & automation"
+    - "test's framework"
+    - "automation (javascript)"
+    - "testing - playwright"
+
+  category_searches:
+    electronics: "laptop"
+    clothing: "shirt"
+    books: "javascript"
+    home: "furniture"
+
+# API Test Data
+api:
+  endpoints:
+    users: "/api/v1/users"
+    products: "/api/v1/products"
+    orders: "/api/v1/orders"
+    auth: "/api/v1/auth"
+    
+  headers:
+    content_type: "application/json"
+    accept: "application/json"
+    user_agent: "Playwright-Test-Framework/1.0"
+    
+  auth:
+    bearer_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    api_key: "playwright-api-key-12345"
+    
+  payloads:
+    create_user:
+      name: "API Test User"
+      email: "apitest@example.com"
+      password: "ApiTest@123"
+    
+    update_user:
+      name: "Updated API Test User"
+      email: "updatedapitest@example.com"
+
+# Mobile Test Data
+mobile:
+  devices:
+    android_phone:
+      name: "Pixel 5"
+      viewport:
+        width: 393
+        height: 851
+      user_agent: "Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36"
+      
+    iphone:
+      name: "iPhone 12"
+      viewport:
+        width: 390
+        height: 844
+      user_agent: "Mozilla/5.0 (iPhone; CPU iPhone OS 14_7_1 like Mac OS X) AppleWebKit/605.1.15"
+
+    tablet_android:
+      name: "Galaxy Tab S4"
+      viewport:
+        width: 712
+        height: 1138
+      user_agent: "Mozilla/5.0 (Linux; Android 8.1.0; SM-T837A) AppleWebKit/537.36"
+
+    tablet_ios:
+      name: "iPad Pro"
+      viewport:
+        width: 1024
+        height: 1366
+      user_agent: "Mozilla/5.0 (iPad; CPU OS 14_7_1 like Mac OS X) AppleWebKit/605.1.15"
+
+# Performance Test Data
+performance:
+  load_test:
+    concurrent_users: 100
+    ramp_up_time: 300
+    test_duration: 1800
+    
+  stress_test:
+    concurrent_users: 500
+    ramp_up_time: 600
+    test_duration: 3600
+    
+  thresholds:
+    page_load_time: 3000
+    api_response_time: 1000
+    time_to_interactive: 5000
+
+# Localization Test Data
+localization:
+  languages:
+    - code: "en"
+      name: "English"
+      locale: "en_US"
+      test_string: "Welcome"
+    - code: "es"
+      name: "Spanish"
+      locale: "es_ES"
+      test_string: "Bienvenido"
+    - code: "fr"
+      name: "French"
+      locale: "fr_FR"
+      test_string: "Bienvenue"
+    - code: "de"
+      name: "German"
+      locale: "de_DE"
+      test_string: "Willkommen"
+    - code: "zh"
+      name: "Chinese"
+      locale: "zh_CN"
+      test_string: "欢迎"
+
+# Browser Test Data
+browsers:
+  desktop:
+    - name: "chromium"
+      viewport: { width: 1280, height: 720 }
+    - name: "firefox"
+      viewport: { width: 1280, height: 720 }
+    - name: "webkit"
+      viewport: { width: 1280, height: 720 }
+  
+  mobile:
+    - name: "Mobile Chrome"
+      device: "Pixel 5"
+    - name: "Mobile Safari"
+      device: "iPhone 12"
+
+# Test Execution Data
+execution:
+  retry_attempts: 3
+  timeout_seconds: 30
+  screenshot_on_failure: true
+  video_recording: false
+  trace_on_retry: true
+  
+# Data Generation Templates
+data_templates:
+  random_user:
+    username_pattern: "user{random_number}@example.com"
+    password_pattern: "Pass{random_string}@123"
+    name_pattern: "TestUser{random_number}"
+    
+  random_product:
+    name_pattern: "Product {random_string}"
+    sku_pattern: "PLW{random_alphanumeric}"
+    price_range: [10.00, 999.99]
+    
+  random_order:
+    order_id_pattern: "ORD{timestamp}{random_number}"
+    quantity_range: [1, 10]
+
+# Test Environment URLs
+environments:
+  development:
+    base_url: "http://localhost:3000"
+    api_url: "http://localhost:3001/api"
+    database_url: "mongodb://localhost:27017/test"
+    
+  staging:
+    base_url: "https://staging.example.com"
+    api_url: "https://api-staging.example.com"
+    database_url: "mongodb://staging-db.example.com:27017/staging"
+    
+  production:
+    base_url: "https://example.com"
+    api_url: "https://api.example.com"
+    database_url: "mongodb://prod-db.example.com:27017/production"
+
+# Configuration Overrides
+config_overrides:
+  ci:
+    headless: true
+    workers: 2
+    retries: 2
+    timeout_multiplier: 2
+    
+  local:
+    headless: false
+    workers: 1
+    retries: 1
+    slow_mo: 100
+
+# File Upload Test Data
+file_uploads:
+  valid_files:
+    image_jpg: "test-files/sample.jpg"
+    image_png: "test-files/sample.png"
+    document_pdf: "test-files/sample.pdf"
+    text_file: "test-files/sample.txt"
+    
+  invalid_files:
+    large_file: "test-files/large-file.zip"  # > 10MB
+    malicious_file: "test-files/malicious.exe"
+    empty_file: "test-files/empty.txt"
+
+# Database Test Data
+database:
+  test_records:
+    - id: 1
+      name: "Test Record 1"
+      status: "active"
+      created_date: "2024-01-01"
+      metadata: { type: "test", automated: true }
+    - id: 2
+      name: "Test Record 2"
+      status: "inactive"
+      created_date: "2024-01-02"
+      metadata: { type: "manual", automated: false }
+    - id: 3
+      name: "Test Record 3"
+      status: "pending"
+      created_date: "2024-01-03"
+      metadata: { type: "test", automated: true }
+
+# Security Test Data
+security:
+  sql_injection:
+    - "' OR '1'='1"
+    - "'; DROP TABLE users; --"
+    - "1' UNION SELECT null,null,null--"
+    
+  xss_payloads:
+    - "<script>alert('XSS')</script>"
+    - "javascript:alert('XSS')"
+    - "<img src=x onerror=alert('XSS')>"
+    
+  csrf_tokens:
+    valid: "csrf-token-12345"
+    invalid: "invalid-csrf-token"
